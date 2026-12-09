@@ -123,7 +123,8 @@ void moveMouse(MMSignedPoint point)
 	Display *display = XGetMainDisplay();
 
 	if (display) {
-		XWarpPointer(display, None, DefaultRootWindow(display), 0, 0, 0, 0, point.x, point.y);
+		/* XTest motion, not XWarpPointer: Xwayland only forwards XTest input to the compositor */
+		XTestFakeMotionEvent(display, -1, point.x, point.y, CurrentTime);
     	XFlush(display);
 	}
 #elif defined(IS_WINDOWS)
